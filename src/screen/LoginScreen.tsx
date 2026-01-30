@@ -19,6 +19,8 @@ import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 // Import tipe navigasi
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AuthStackParamList } from '../navigation/AppNavigator'; // (Ini akan kita buat di langkah 2)
+import FadeInView from '../component/FadeInView';
+import ScalePressable from '../component/ScalePressable';
 
 // Ganti gambar ini dengan gambar stadion lo
 const STADIUM_BACKGROUND = 'https://images.pexels.com/photos/270085/pexels-photo-270085.jpeg';
@@ -59,95 +61,101 @@ const LoginScreen: React.FC<Props> = ({ navigation }) => {
 
         <ScrollView contentContainerStyle={styles.scrollContainer}>
           {/* Header */}
-          <View style={styles.header}>
-            <View style={styles.logoContainer}>
-              {/* Ganti ikon ini dengan logo app lo */}
-              <Icon name="shield-checkmark-outline" size={50} color={theme.colors.accent} />
+          <FadeInView delay={100} duration={600}>
+            <View style={styles.header}>
+              <View style={styles.logoContainer}>
+                {/* Ganti ikon ini dengan logo app lo */}
+                <Icon name="shield-checkmark-outline" size={50} color={theme.colors.accent} />
+              </View>
+              <Text style={styles.title}>Welcome Back! 👋</Text>
+              <Text style={styles.subtitle}>
+                Sign in to continue tracking matches
+              </Text>
             </View>
-            <Text style={styles.title}>Welcome Back! 👋</Text>
-            <Text style={styles.subtitle}>
-              Sign in to continue tracking matches
-            </Text>
-          </View>
+          </FadeInView>
 
           {/* Form Card */}
-          <View style={styles.formSheet}>
-            <Text style={styles.label}>Email Address</Text>
-            <View style={styles.inputContainer}>
-              <Icon
-                name="mail-outline"
-                size={20}
-                color={theme.colors.textSecondary}
-              />
-              <TextInput
-                style={styles.input}
-                placeholder="you@example.com"
-                placeholderTextColor={theme.colors.textSecondary}
-                keyboardType="email-address"
-                autoCapitalize="none"
-              />
-            </View>
-
-            <Text style={styles.label}>Password</Text>
-            <View style={styles.inputContainer}>
-              <Icon
-                name="lock-closed-outline"
-                size={20}
-                color={theme.colors.textSecondary}
-              />
-              <TextInput
-                style={styles.input}
-                placeholder="Enter your password"
-                placeholderTextColor={theme.colors.textSecondary}
-                secureTextEntry={secureTextEntry}
-              />
-              <TouchableOpacity onPress={() => setSecureTextEntry(!secureTextEntry)}>
+          <FadeInView delay={300} duration={600}>
+            <View style={styles.formSheet}>
+              <Text style={styles.label}>Email Address</Text>
+              <View style={styles.inputContainer}>
                 <Icon
-                  name={secureTextEntry ? 'eye-off-outline' : 'eye-outline'}
+                  name="mail-outline"
                   size={20}
                   color={theme.colors.textSecondary}
                 />
-              </TouchableOpacity>
-            </View>
-
-            <View style={styles.optionsRow}>
-              {/* TODO: Tambah logika Checkbox */}
-              <View style={styles.rememberMe}>
-                <Icon name="square-outline" size={20} color={theme.colors.textSecondary} />
-                <Text style={styles.rememberMeText}>Remember me</Text>
+                <TextInput
+                  style={styles.input}
+                  placeholder="you@example.com"
+                  placeholderTextColor={theme.colors.textSecondary}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                />
               </View>
-              <TouchableOpacity>
-                <Text style={styles.forgotText}>Forgot?</Text>
-              </TouchableOpacity>
-            </View>
 
-            <TouchableOpacity style={styles.signInButton} onPress={handleLogin}>
-              <Text style={styles.signInText}>Sign In</Text>
-              <Icon name="arrow-forward-outline" size={20} color="#FFF" />
-            </TouchableOpacity>
+              <Text style={styles.label}>Password</Text>
+              <View style={styles.inputContainer}>
+                <Icon
+                  name="lock-closed-outline"
+                  size={20}
+                  color={theme.colors.textSecondary}
+                />
+                <TextInput
+                  style={styles.input}
+                  placeholder="Enter your password"
+                  placeholderTextColor={theme.colors.textSecondary}
+                  secureTextEntry={secureTextEntry}
+                />
+                <TouchableOpacity onPress={() => setSecureTextEntry(!secureTextEntry)}>
+                  <Icon
+                    name={secureTextEntry ? 'eye-off-outline' : 'eye-outline'}
+                    size={20}
+                    color={theme.colors.textSecondary}
+                  />
+                </TouchableOpacity>
+              </View>
 
-            <View style={styles.dividerRow}>
-              <View style={styles.dividerLine} />
-              <Text style={styles.dividerText}>or continue with</Text>
-              <View style={styles.dividerLine} />
-            </View>
+              <View style={styles.optionsRow}>
+                {/* TODO: Tambah logika Checkbox */}
+                <View style={styles.rememberMe}>
+                  <Icon name="square-outline" size={20} color={theme.colors.textSecondary} />
+                  <Text style={styles.rememberMeText}>Remember me</Text>
+                </View>
+                <TouchableOpacity>
+                  <Text style={styles.forgotText}>Forgot?</Text>
+                </TouchableOpacity>
+              </View>
 
-            <View style={styles.socialRow}>
-              <TouchableOpacity style={styles.socialButton}>
-                <FontAwesomeIcon name="google" size={20} color={theme.colors.textPrimary} />
-                <Text style={styles.socialButtonText}>Google</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.socialButton}>
-                <FontAwesomeIcon name="facebook" size={20} color={theme.colors.textPrimary} />
-                <Text style={styles.socialButtonText}>Facebook</Text>
-              </TouchableOpacity>
+              <ScalePressable style={styles.signInButton} onPress={handleLogin}>
+                <Text style={styles.signInText}>Sign In</Text>
+                <Icon name="arrow-forward-outline" size={20} color="#FFF" />
+              </ScalePressable>
+
+              <View style={styles.dividerRow}>
+                <View style={styles.dividerLine} />
+                <Text style={styles.dividerText}>or continue with</Text>
+                <View style={styles.dividerLine} />
+              </View>
+
+              <View style={styles.socialRow}>
+                <ScalePressable style={styles.socialButton}>
+                  <FontAwesomeIcon name="google" size={20} color={theme.colors.textPrimary} />
+                  <Text style={styles.socialButtonText}>Google</Text>
+                </ScalePressable>
+                <ScalePressable style={styles.socialButton}>
+                  <FontAwesomeIcon name="facebook" size={20} color={theme.colors.textPrimary} />
+                  <Text style={styles.socialButtonText}>Facebook</Text>
+                </ScalePressable>
+              </View>
             </View>
-          </View>
+          </FadeInView>
         </ScrollView>
       </SafeAreaView>
     </ImageBackground>
   );
 };
+
+import { scale, moderateScale, verticalScale } from '../style/responsive';
 
 // Style dinamis
 const createStyles = (colors: ThemeColors) =>
@@ -165,66 +173,68 @@ const createStyles = (colors: ThemeColors) =>
     },
     themeButton: {
       position: 'absolute',
-      top: 50,
-      right: 20,
+      top: verticalScale(50),
+      right: scale(20),
       zIndex: 1,
     },
     scrollContainer: {
-      paddingVertical: 60,
-      paddingHorizontal: 20,
+      paddingVertical: verticalScale(60),
+      paddingHorizontal: scale(20),
     },
     header: {
       alignItems: 'center',
-      marginBottom: 30,
+      marginBottom: verticalScale(30),
     },
     logoContainer: {
-      width: 80,
-      height: 80,
-      borderRadius: 20,
+      width: scale(80),
+      height: scale(80),
+      borderRadius: scale(20),
       backgroundColor: colors.card,
       justifyContent: 'center',
       alignItems: 'center',
-      marginBottom: 20,
+      marginBottom: verticalScale(20),
     },
     title: {
-      fontSize: 24,
+      fontSize: moderateScale(24),
       fontWeight: 'bold',
       color: '#FFF',
-      marginBottom: 8,
+      marginBottom: verticalScale(8),
     },
     subtitle: {
-      fontSize: 16,
+      fontSize: moderateScale(16),
       color: '#A8A8A8',
     },
     formSheet: {
       backgroundColor: colors.card,
-      borderRadius: 20,
-      padding: 24,
+      borderRadius: scale(20),
+      padding: scale(24),
     },
     label: {
-      fontSize: 14,
+      fontSize: moderateScale(14),
       color: colors.textSecondary,
-      marginBottom: 8,
+      marginBottom: verticalScale(8),
     },
     inputContainer: {
       flexDirection: 'row',
       alignItems: 'center',
       backgroundColor: colors.background,
-      borderRadius: 12,
-      paddingHorizontal: 12,
-      marginBottom: 16,
+      borderRadius: scale(12),
+      paddingHorizontal: scale(12),
+      marginBottom: verticalScale(16),
+      height: verticalScale(50),
     },
     input: {
       flex: 1,
-      height: 50,
+      height: '100%',
       color: colors.textPrimary,
-      marginLeft: 10,
+      marginLeft: scale(10),
+      fontSize: moderateScale(14),
     },
     optionsRow: {
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      marginBottom: 20,
+      marginBottom: verticalScale(20),
     },
     rememberMe: {
       flexDirection: 'row',
@@ -232,31 +242,33 @@ const createStyles = (colors: ThemeColors) =>
     },
     rememberMeText: {
       color: colors.textSecondary,
-      marginLeft: 8,
+      marginLeft: scale(8),
+      fontSize: moderateScale(14),
     },
     forgotText: {
       color: colors.accent,
       fontWeight: 'bold',
+      fontSize: moderateScale(14),
     },
     signInButton: {
       flexDirection: 'row',
       justifyContent: 'center',
       alignItems: 'center',
       backgroundColor: colors.accent,
-      borderRadius: 12,
-      paddingVertical: 16,
-      marginBottom: 24,
+      borderRadius: scale(12),
+      paddingVertical: verticalScale(16),
+      marginBottom: verticalScale(24),
     },
     signInText: {
       color: '#FFF',
-      fontSize: 16,
+      fontSize: moderateScale(16),
       fontWeight: 'bold',
-      marginRight: 8,
+      marginRight: scale(8),
     },
     dividerRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      marginBottom: 24,
+      marginBottom: verticalScale(24),
     },
     dividerLine: {
       flex: 1,
@@ -265,7 +277,8 @@ const createStyles = (colors: ThemeColors) =>
     },
     dividerText: {
       color: colors.textSecondary,
-      marginHorizontal: 10,
+      marginHorizontal: scale(10),
+      fontSize: moderateScale(14),
     },
     socialRow: {
       flexDirection: 'row',
@@ -277,14 +290,15 @@ const createStyles = (colors: ThemeColors) =>
       justifyContent: 'center',
       alignItems: 'center',
       backgroundColor: colors.background,
-      borderRadius: 12,
-      paddingVertical: 14,
-      marginHorizontal: 4,
+      borderRadius: scale(12),
+      paddingVertical: verticalScale(14),
+      marginHorizontal: scale(4),
     },
     socialButtonText: {
       color: colors.textPrimary,
       fontWeight: 'bold',
-      marginLeft: 10,
+      marginLeft: scale(10),
+      fontSize: moderateScale(14),
     },
   });
 

@@ -1,0 +1,413 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`MatchCard shows filled heart when isFavorite is true 1`] = `
+<View
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": undefined,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "borderColor": "#ccc",
+      "borderRadius": 34.285714285714285,
+      "borderWidth": 1,
+      "elevation": 5,
+      "marginHorizontal": 25.714285714285715,
+      "marginVertical": 15.694117647058823,
+      "opacity": 1,
+      "overflow": "hidden",
+      "shadowColor": "#000",
+      "shadowOffset": {
+        "height": 3.9235294117647057,
+        "width": 0,
+      },
+      "shadowOpacity": 0.3,
+      "shadowRadius": 8.571428571428571,
+    }
+  }
+  testID="match-card-pressable"
+>
+  <View
+    accessibilityIgnoresInvertColors={true}
+    style={
+      {
+        "padding": 34.285714285714285,
+      }
+    }
+  >
+    <Image
+      source={
+        {
+          "uri": "https://images.unsplash.com/photo-1522778119026-d647f0565c6a?auto=format&fit=crop&q=80&w=600",
+        }
+      }
+      style={
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "height": undefined,
+            "width": undefined,
+          },
+          {
+            "borderRadius": 34.285714285714285,
+            "opacity": 0.5,
+            "resizeMode": "cover",
+          },
+        ]
+      }
+    />
+    <View
+      style={
+        {
+          "backgroundColor": "#eee",
+          "borderRadius": 34.285714285714285,
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+          "marginBottom": 23.541176470588233,
+        }
+      }
+    >
+      <View>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 25.714285714285715,
+                "paddingHorizontal": 17.142857142857142,
+                "paddingVertical": 7.847058823529411,
+              },
+              {
+                "backgroundColor": "blue",
+              },
+            ]
+          }
+        >
+          <Text
+            style={
+              {
+                "color": "#FFFFFF",
+                "fontSize": 15.714285714285714,
+                "fontWeight": "bold",
+              }
+            }
+          >
+            UPCOMING
+          </Text>
+        </View>
+      </View>
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "backgroundColor": "rgba(255, 255, 255, 0.1)",
+            "borderRadius": 34.285714285714285,
+            "height": 68.57142857142857,
+            "justifyContent": "center",
+            "opacity": 1,
+            "width": 68.57142857142857,
+          }
+        }
+      >
+        <Icon
+          color="blue"
+          name="heart"
+          size={18}
+        />
+      </View>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+          "marginBottom": 31.388235294117646,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flex": 3,
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "height": 102.85714285714286,
+              "justifyContent": "center",
+              "marginBottom": 15.694117647058823,
+              "width": 102.85714285714286,
+            }
+          }
+        >
+          <Image
+            source={
+              {
+                "uri": "home-crest.png",
+              }
+            }
+            style={
+              {
+                "height": 102.85714285714286,
+                "resizeMode": "contain",
+                "width": 102.85714285714286,
+              }
+            }
+          />
+        </View>
+        <Text
+          style={
+            {
+              "color": "#000",
+              "fontSize": 22,
+              "fontWeight": "600",
+              "textAlign": "center",
+            }
+          }
+        >
+          Home Team
+        </Text>
+      </View>
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flex": 2,
+          }
+        }
+      >
+        <Text
+          style={
+            {
+              "color": "#666",
+              "fontSize": 22,
+              "fontWeight": "600",
+            }
+          }
+        >
+          vs
+        </Text>
+      </View>
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "flex": 3,
+            },
+            {
+              "alignItems": "center",
+            },
+          ]
+        }
+      >
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "height": 102.85714285714286,
+              "justifyContent": "center",
+              "marginBottom": 15.694117647058823,
+              "width": 102.85714285714286,
+            }
+          }
+        >
+          <Image
+            source={
+              {
+                "uri": "away-crest.png",
+              }
+            }
+            style={
+              {
+                "height": 102.85714285714286,
+                "resizeMode": "contain",
+                "width": 102.85714285714286,
+              }
+            }
+          />
+        </View>
+        <Text
+          style={
+            {
+              "color": "#000",
+              "fontSize": 22,
+              "fontWeight": "600",
+              "textAlign": "center",
+            }
+          }
+        >
+          Away Team
+        </Text>
+      </View>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "rgba(0, 0, 0, 0.2)",
+          "borderRadius": 25.714285714285715,
+          "flexDirection": "row",
+          "justifyContent": "space-around",
+          "padding": 21.428571428571427,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flex": 1,
+            "flexDirection": "row",
+          }
+        }
+      >
+        <Icon
+          color="blue"
+          name="time-outline"
+          size={14}
+        />
+        <Text
+          style={
+            {
+              "color": "#000",
+              "fontSize": 18.857142857142858,
+              "fontWeight": "600",
+              "marginLeft": 12.857142857142858,
+            }
+          }
+        >
+          21.30
+        </Text>
+      </View>
+      <View
+        style={
+          {
+            "backgroundColor": "#ccc",
+            "height": "60%",
+            "width": 1,
+          }
+        }
+      />
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flex": 1,
+            "flexDirection": "row",
+          }
+        }
+      >
+        <Icon
+          color="blue"
+          name="location-outline"
+          size={14}
+        />
+        <View
+          style={
+            {
+              "marginLeft": 12.857142857142858,
+            }
+          }
+        >
+          <Text
+            style={
+              {
+                "color": "#000",
+                "fontSize": 18.857142857142858,
+                "fontWeight": "600",
+                "marginLeft": 12.857142857142858,
+              }
+            }
+          >
+            Unknown Stadium
+          </Text>
+          <Text
+            style={
+              {
+                "color": "#666",
+                "fontSize": 15.714285714285714,
+                "fontWeight": "500",
+              }
+            }
+          >
+            PREMIER LEAGUE
+          </Text>
+        </View>
+      </View>
+    </View>
+  </View>
+</View>
+`;

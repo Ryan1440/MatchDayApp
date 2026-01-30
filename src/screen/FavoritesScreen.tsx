@@ -28,7 +28,7 @@ const FavoritesScreen: React.FC<Props> = ({ navigation }) => {
   // Buat style dinamis
   const globalStyles = getGlobalStyles(theme.colors);
   const styles = createStyles(theme.colors);
-  
+
   // -----------------------------------------------------------------
   // FUNGSI LENGKAP (TIDAK KOSONG)
   // -----------------------------------------------------------------
@@ -105,7 +105,7 @@ const FavoritesScreen: React.FC<Props> = ({ navigation }) => {
         </View>
         <Text style={styles.emptyTitle}>No Favorites Yet</Text>
         <Text style={styles.emptySubtitle}>Add matches to your favorites to see them here</Text>
-        <TouchableOpacity style={styles.browseButton} onPress={() => navigation.navigate("Matches")}>
+        <TouchableOpacity style={styles.browseButton} onPress={() => navigation.navigate("Matches", { screen: 'Home' })}>
           <Text style={styles.browseButtonText}>Browse Matches</Text>
         </TouchableOpacity>
       </View>
@@ -115,18 +115,18 @@ const FavoritesScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <SafeAreaView style={[globalStyles.container, { paddingHorizontal: 0 }]}>
       <View style={styles.header}>
-        <TouchableOpacity style={{width: 50}} onPress={() => navigation.goBack()}> 
-            <Icon name="arrow-back-outline" size={28} color={theme.colors.textPrimary} />
+        <TouchableOpacity style={{ width: 50 }} onPress={() => navigation.goBack()}>
+          <Icon name="arrow-back-outline" size={28} color={theme.colors.textPrimary} />
         </TouchableOpacity>
         <View>
           <Text style={styles.headerTitle}>Favorites ❤️</Text>
           <Text style={styles.headerSubtitle}>{favorites.length} matches</Text>
         </View>
-        <TouchableOpacity style={{width: 50}} onPress={loadFavorites}>
-           <Icon name="refresh-outline" size={28} color={theme.colors.textPrimary} />
+        <TouchableOpacity style={{ width: 50 }} onPress={loadFavorites}>
+          <Icon name="refresh-outline" size={28} color={theme.colors.textPrimary} />
         </TouchableOpacity>
       </View>
-      
+
       {favorites.length === 0 ? (
         <EmptyStateComponent />
       ) : (
@@ -134,23 +134,25 @@ const FavoritesScreen: React.FC<Props> = ({ navigation }) => {
           data={favorites}
           keyExtractor={(item) => String(item.id)}
           renderItem={({ item }) => (
-            <MatchCard 
+            <MatchCard
               match={item}
-              onPress={() => navigation.navigate("Matches", { 
-                screen: 'Detail', 
-                params: { matchId: item.id } 
+              onPress={() => navigation.navigate("Matches", {
+                screen: 'Detail',
+                params: { matchId: item.id }
               })}
               isFavorite={true}
               onToggleFavorite={removeFromFavorites}
             />
           )}
           ListHeaderComponent={<QuickStatsComponent />}
-          contentContainerStyle={{ paddingBottom: 20 }} 
+          contentContainerStyle={{ paddingBottom: 20 }}
         />
       )}
     </SafeAreaView>
   );
 };
+
+import { scale, moderateScale, verticalScale } from "../style/responsive";
 
 // Style jadi fungsi
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
@@ -158,78 +160,78 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    paddingHorizontal: 16,
-    paddingTop: 10,
-    paddingVertical: 10,
+    paddingHorizontal: scale(16),
+    paddingTop: verticalScale(10),
+    paddingVertical: verticalScale(10),
   },
   headerTitle: {
     color: colors.textPrimary,
-    fontSize: 20,
+    fontSize: moderateScale(20),
     fontWeight: "bold",
     textAlign: "center",
   },
   headerSubtitle: {
     color: colors.textSecondary,
-    fontSize: 12,
+    fontSize: moderateScale(12),
     textAlign: "center",
   },
   emptyContainer: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    padding: 20,
+    padding: scale(20),
   },
   emptyCard: {
     backgroundColor: colors.card,
-    borderRadius: 16,
-    padding: 24,
+    borderRadius: scale(16),
+    padding: scale(24),
     alignItems: "center",
     width: "100%",
   },
   emptyIconCircle: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
+    width: scale(80),
+    height: scale(80),
+    borderRadius: scale(40),
     backgroundColor: "rgba(0, 168, 150, 0.1)",
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: 20,
+    marginBottom: verticalScale(20),
   },
   emptyTitle: {
     color: colors.textPrimary,
-    fontSize: 18,
+    fontSize: moderateScale(18),
     fontWeight: "bold",
-    marginBottom: 8,
+    marginBottom: verticalScale(8),
   },
   emptySubtitle: {
     color: colors.textSecondary,
-    fontSize: 14,
+    fontSize: moderateScale(14),
     textAlign: "center",
-    marginBottom: 24,
+    marginBottom: verticalScale(24),
   },
   browseButton: {
     backgroundColor: colors.accent,
-    paddingVertical: 12,
-    paddingHorizontal: 30,
-    borderRadius: 20,
+    paddingVertical: verticalScale(12),
+    paddingHorizontal: scale(30),
+    borderRadius: scale(20),
   },
   browseButtonText: {
     color: colors.textPrimary,
-    fontSize: 16,
+    fontSize: moderateScale(16),
     fontWeight: "bold",
   },
   statsContainer: {
     backgroundColor: colors.card,
-    borderRadius: 16,
-    padding: 16,
-    marginVertical: 12,
-    marginHorizontal: 12,
+    borderRadius: scale(16),
+    padding: scale(16),
+    marginVertical: verticalScale(12),
+    marginHorizontal: scale(12),
   },
   statsTitle: {
     color: colors.textPrimary,
-    fontSize: 16,
+    fontSize: moderateScale(16),
     fontWeight: "bold",
-    marginBottom: 12,
+    marginBottom: verticalScale(12),
   },
   statsRow: {
     flexDirection: "row",
@@ -237,22 +239,22 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   statBox: {
     flex: 1,
-    borderRadius: 12,
-    padding: 12,
+    borderRadius: scale(12),
+    padding: scale(12),
     alignItems: "center",
-    marginHorizontal: 4,
+    marginHorizontal: scale(4),
   },
   statBoxLive: { backgroundColor: colors.danger },
   statBoxUpcoming: { backgroundColor: colors.accent },
   statBoxFinished: { backgroundColor: colors.border },
   statNumber: {
     color: colors.textPrimary,
-    fontSize: 22,
+    fontSize: moderateScale(22),
     fontWeight: "bold",
   },
   statLabel: {
     color: colors.textPrimary,
-    fontSize: 12,
+    fontSize: moderateScale(12),
   },
 });
 

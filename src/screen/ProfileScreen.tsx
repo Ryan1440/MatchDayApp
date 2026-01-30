@@ -48,7 +48,7 @@ const ProfileScreen: React.FC = () => {
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContainer}>
-        
+
         {/* 2. Kartu Info User */}
         <View style={styles.userCard}>
           <View style={styles.userHeader}>
@@ -62,7 +62,7 @@ const ProfileScreen: React.FC = () => {
               <Text style={styles.userJoined}>Joined November 2024</Text>
             </View>
           </View>
-          
+
           <View style={styles.statsRow}>
             <View style={styles.statBox}>
               <Icon name="heart-outline" size={24} color={theme.colors.accent} />
@@ -85,10 +85,10 @@ const ProfileScreen: React.FC = () => {
         {/* 3. Kartu Ganti Tema */}
         <View style={styles.menuCard}>
           <View style={styles.menuRow}>
-            <Icon 
-              name={theme.isDark ? 'moon-outline' : 'sunny-outline'} 
-              size={22} 
-              color={theme.colors.textSecondary} 
+            <Icon
+              name={theme.isDark ? 'moon-outline' : 'sunny-outline'}
+              size={22}
+              color={theme.colors.textSecondary}
             />
             <View style={styles.menuRowText}>
               <Text style={styles.menuRowTitle}>Appearance</Text>
@@ -112,9 +112,9 @@ const ProfileScreen: React.FC = () => {
             <Text style={styles.menuRowTitleFull}>Notifications</Text>
             <Icon name="chevron-forward-outline" size={22} color={theme.colors.textSecondary} />
           </TouchableOpacity>
-          
+
           <View style={styles.divider} />
-          
+
           <TouchableOpacity style={styles.menuRow}>
             <Icon name="settings-outline" size={22} color={theme.colors.textSecondary} />
             <Text style={styles.menuRowTitleFull}>Settings</Text>
@@ -143,52 +143,54 @@ const ProfileScreen: React.FC = () => {
           <Icon name="log-out-outline" size={22} color="#FFF" />
           <Text style={styles.signOutText}>Log Out</Text>
         </TouchableOpacity>
-        
+
       </ScrollView>
     </SafeAreaView>
   );
 };
 
+import { scale, moderateScale, verticalScale } from '../style/responsive';
+
 // Style dinamis
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     header: {
-      padding: 20,
+      padding: scale(20),
       alignItems: 'center',
     },
     headerTitle: {
-      fontSize: 20,
+      fontSize: moderateScale(20),
       fontWeight: 'bold',
       color: colors.textPrimary,
     },
     scrollContainer: {
-      paddingHorizontal: 16,
-      paddingBottom: 30,
+      paddingHorizontal: scale(16),
+      paddingBottom: verticalScale(30),
     },
     // Kartu User
     userCard: {
       backgroundColor: colors.card,
-      borderRadius: 20,
-      padding: 20,
-      marginBottom: 16,
+      borderRadius: scale(20),
+      padding: scale(20),
+      marginBottom: verticalScale(16),
     },
     userHeader: {
       flexDirection: 'row',
       alignItems: 'center',
-      marginBottom: 20,
+      marginBottom: verticalScale(20),
     },
     avatarContainer: {
       position: 'relative',
     },
     avatar: {
-      width: 60,
-      height: 60,
-      borderRadius: 30,
+      width: scale(60),
+      height: scale(60),
+      borderRadius: scale(30),
     },
     onlineDot: {
-      width: 14,
-      height: 14,
-      borderRadius: 7,
+      width: scale(14),
+      height: scale(14),
+      borderRadius: scale(7),
       backgroundColor: colors.accent,
       position: 'absolute',
       bottom: 0,
@@ -197,21 +199,21 @@ const createStyles = (colors: ThemeColors) =>
       borderColor: colors.card,
     },
     userInfo: {
-      marginLeft: 16,
+      marginLeft: scale(16),
     },
     userName: {
-      fontSize: 18,
+      fontSize: moderateScale(18),
       fontWeight: 'bold',
       color: colors.textPrimary,
     },
     userEmail: {
-      fontSize: 14,
+      fontSize: moderateScale(14),
       color: colors.textSecondary,
     },
     userJoined: {
-      fontSize: 12,
+      fontSize: moderateScale(12),
       color: colors.textSecondary,
-      marginTop: 4,
+      marginTop: verticalScale(4),
     },
     // Stats
     statsRow: {
@@ -221,72 +223,72 @@ const createStyles = (colors: ThemeColors) =>
     statBox: {
       alignItems: 'center',
       backgroundColor: colors.background,
-      borderRadius: 12,
-      padding: 12,
+      borderRadius: scale(12),
+      padding: scale(12),
       flex: 1,
-      marginHorizontal: 4,
+      marginHorizontal: scale(4),
     },
     statValue: {
-      fontSize: 18,
+      fontSize: moderateScale(18),
       fontWeight: 'bold',
       color: colors.textPrimary,
-      marginTop: 4,
+      marginTop: verticalScale(4),
     },
     statLabel: {
-      fontSize: 12,
+      fontSize: moderateScale(12),
       color: colors.textSecondary,
     },
     // Kartu Menu
     menuCard: {
       backgroundColor: colors.card,
-      borderRadius: 20,
-      marginBottom: 16,
-      padding: 10,
+      borderRadius: scale(20),
+      marginBottom: verticalScale(16),
+      padding: scale(10),
     },
     menuRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      padding: 10,
+      padding: scale(10),
     },
     menuRowText: {
       flex: 1,
-      marginLeft: 16,
+      marginLeft: scale(16),
     },
     menuRowTitleFull: {
       flex: 1,
-      marginLeft: 16,
-      fontSize: 16,
+      marginLeft: scale(16),
+      fontSize: moderateScale(16),
       color: colors.textPrimary,
     },
     menuRowTitle: {
-      fontSize: 16,
+      fontSize: moderateScale(16),
       color: colors.textPrimary,
     },
     menuRowSubtitle: {
-      fontSize: 12,
+      fontSize: moderateScale(12),
       color: colors.textSecondary,
     },
     divider: {
       height: 1,
       backgroundColor: colors.background,
-      marginVertical: 4,
-      marginHorizontal: 10,
+      marginVertical: verticalScale(4),
+      marginHorizontal: scale(10),
     },
     // Tombol Log Out
     signOutButton: {
       flexDirection: 'row',
-      marginTop: 20,
+      marginTop: verticalScale(20),
       backgroundColor: colors.danger,
-      borderRadius: 12,
-      paddingVertical: 16,
+      borderRadius: scale(12),
+      paddingVertical: verticalScale(16),
       alignItems: 'center',
       justifyContent: 'center',
     },
     signOutText: {
       color: '#FFF',
-      fontSize: 16,
+      fontSize: moderateScale(16),
       fontWeight: 'bold',
-      marginLeft: 10,
+      marginLeft: scale(10),
     },
   });
 

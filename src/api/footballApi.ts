@@ -1,16 +1,14 @@
 import axios from "axios";
-// BARU: Import data dummy kita
-import { DUMMY_MATCHES } from "./dummyData";
 
-// --- Bagian Interface (Tetap Sama) ---
-// Pastikan interface ini sama dengan yang kamu punya
-
-const API_KEY = "8e114b9e9ff74f3ca1f4425a671feb53";
+// --- Bagian Interface ---
+const API_KEY = "78034b8350ea4b3aa83a2877ffc25e2c"; // Updated Key
 
 export interface Team {
   id: number;
   name: string;
   crest?: string;
+  tla?: string;
+  shortName?: string;
 }
 export interface Score {
   fullTime: { home: number | null; away: number | null };
@@ -35,58 +33,59 @@ export interface Match {
   stadium?: string;
   attendance?: number;
   referees?: { name: string }[];
-  cardBackground?: string; // <-- INI DIA TAMBAHANNYA
+  cardBackground?: string;
+}
+
+export interface StandingTable {
+  position: number;
+  team: Team;
+  playedGames: number;
+  form: string | null;
+  won: number;
+  draw: number;
+  lost: number;
+  points: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDifference: number;
+}
+
+export interface StandingsResponse {
+  filters: any;
+  competition: Competition;
+  season: any;
+  standings: {
+    stage: string;
+    type: string;
+    group: string | null;
+    table: StandingTable[];
+  }[];
 }
 // ---------------------------------------------------
 
-// ---- FUNGSI API (DIUBAH) ----
-
-// Fungsi untuk pura-pura loading
-const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+// ---- FUNGSI API (REAL) ----
 
 /**
- * Ambil daftar pertandingan (DARI DUMMY)
+ * Ambil daftar pertandingan (REAL API)
  */
 export const getTodayMatches = async (): Promise<Match[]> => {
-  console.log("Fetching DUMMY matches...");
-  
-  await sleep(500); // Pura-pura loading 0.5 detik
-
-  // Kita kembalikan data dummy, bukan dari axios
-  return DUMMY_MATCHES;
-
-  /* // --- Kode Asli di-comment ---
   try {
+    // Note: Free tier might be limited, but switching key helps.
     const response = await axios.get(
-      `https://api.football-data.org/v4/competitions/CL/matches`, 
+      `https://api.football-data.org/v4/matches`,
       { headers: { "X-Auth-Token": API_KEY } }
     );
-    return response.data.matches;
+    return response.data.matches || [];
   } catch (error: any) {
     console.error("Error fetching matches:", error.response?.data?.message || error.message);
     throw new Error(error.response?.data?.message || "Failed to fetch matches");
   }
-  */
 };
 
 /**
- * Ambil detail pertandingan berdasarkan ID (DARI DUMMY)
+ * Ambil detail pertandingan berdasarkan ID (REAL API)
  */
 export const getMatchById = async (id: number): Promise<Match> => {
-  console.log(`Fetching DUMMY detail for match ID: ${id}`);
-  
-  await sleep(300); // Pura-pura loading
-
-  // Cari data di DUMMY_MATCHES
-  const match = DUMMY_MATCHES.find(m => m.id === id);
-
-  if (!match) {
-    throw new Error("Match not found in dummy data");
-  }
-  return match;
-
-  /*
-  // --- Kode Asli di-comment ---
   try {
     const response = await axios.get(
       `https://api.football-data.org/v4/matches/${id}`,
@@ -97,5 +96,22 @@ export const getMatchById = async (id: number): Promise<Match> => {
     console.error("Error fetching match detail:", error.response?.data?.message || error.message);
     throw new Error(error.response?.data?.message || "Failed to fetch match detail");
   }
-  */
+};
+
+/**
+ * Ambil Klasemen Liga (REAL API)
+ * Default Competition: Premier League (PL) atau bisa dinamis
+ */
+export const getStandings = async (competitionCode: string = "PL"): Promise<StandingTable[]> => {
+  try {
+    const response = await axios.get(
+      `https://api.football-data.org/v4/competitions/${competitionCode}/standings`,
+      { headers: { "X-Auth-Token": API_KEY } }
+    );
+    // Standings biasanya ada array, index 0 adalah TOTAL table
+    return response.data.standings?.[0]?.table || [];
+  } catch (error: any) {
+    console.error("Error fetching standings:", error.response?.data?.message || error.message);
+    throw new Error(error.response?.data?.message || "Failed to fetch standings");
+  }
 };

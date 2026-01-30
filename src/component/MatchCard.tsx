@@ -1,14 +1,16 @@
-import React from "react";
-import { 
-  View, Text, TouchableOpacity, StyleSheet, Image, ImageBackground 
+import React, { useRef, useEffect } from "react";
+import {
+  View, Text, TouchableOpacity, StyleSheet, Image, ImageBackground, Animated
 } from "react-native";
 import { Match } from "../api/footballApi";
 import Icon from "react-native-vector-icons/Ionicons";
+import ScalePressable from "./ScalePressable";
 
 // Import hook tema & style dinamis
 import { useTheme } from "../context/ThemeContext";
 import { getGlobalStyles } from "../style/globalStyles";
 import { ThemeColors } from "../style/theme";
+import { scale, moderateScale, verticalScale } from "../style/responsive";
 
 interface MatchCardProps {
   match: Match;
@@ -29,8 +31,8 @@ const formatTime = (date: string) => {
 };
 
 
-const MatchCard: React.FC<MatchCardProps> = ({ 
-  match, onPress, isFavorite, onToggleFavorite 
+const MatchCard: React.FC<MatchCardProps> = ({
+  match, onPress, isFavorite, onToggleFavorite
 }) => {
   // Panggil hook tema (masih dipake untuk badge & ikon)
   const { theme } = useTheme();
@@ -47,13 +49,36 @@ const MatchCard: React.FC<MatchCardProps> = ({
   const isFinished = status === 'FINISHED';
   const stadium = (match as any).stadium ?? 'Unknown Stadium';
   const league = (match as any).competition?.name ?? 'Unknown League';
-  const cardBackground = (match as any).cardBackground;
+  // Fallback image if cardBackground is missing from API
+  const cardBackground = (match as any).cardBackground ?? "https://images.unsplash.com/photo-1522778119026-d647f0565c6a?auto=format&fit=crop&q=80&w=600";
+
+
+  // Pulse Animation for LIVE badge
+  const pulseAnim = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    if (isLive) {
+      Animated.loop(
+        Animated.sequence([
+          Animated.timing(pulseAnim, {
+            toValue: 1.2,
+            duration: 800,
+            useNativeDriver: true,
+          }),
+          Animated.timing(pulseAnim, {
+            toValue: 1,
+            duration: 800,
+            useNativeDriver: true,
+          }),
+        ])
+      ).start();
+    }
+  }, [isLive, pulseAnim]);
 
   return (
-    <TouchableOpacity 
-      style={styles.cardContainer} 
+    <ScalePressable
+      style={styles.cardContainer}
       onPress={onPress}
-      activeOpacity={0.8}
     >
       <ImageBackground
         source={{ uri: cardBackground }}
@@ -61,23 +86,29 @@ const MatchCard: React.FC<MatchCardProps> = ({
         imageStyle={styles.cardImage}
       >
         <View style={styles.overlay} />
-        
+
         <View style={styles.cardHeader}>
           <View>
-            {isLive && (<View style={[styles.badge, styles.badgeLive]}><Text style={styles.badgeText}>LIVE</Text></View>)}
+            {isLive && (
+              <Animated.View style={{ transform: [{ scale: pulseAnim }] }}>
+                <View style={[styles.badge, styles.badgeLive]}>
+                  <Text style={styles.badgeText}>LIVE</Text>
+                </View>
+              </Animated.View>
+            )}
             {isUpcoming && (<View style={[styles.badge, styles.badgeUpcoming]}><Text style={styles.badgeText}>UPCOMING</Text></View>)}
             {isFinished && (<View style={[styles.badge, styles.badgeFinished]}><Text style={styles.badgeText}>FINISHED</Text></View>)}
           </View>
-          
-          <TouchableOpacity 
+
+          <TouchableOpacity
             onPress={() => onToggleFavorite(match)}
             style={[styles.heartIconCircle, isFavorite && styles.heartIconCircleActive]}
           >
-            <Icon 
+            <Icon
               name={isFavorite ? "heart" : "heart-outline"}
               size={18}
               // DIUBAH: Warna ikon pasif jadi putih, bukan ikut tema
-              color={isFavorite ? theme.colors.accent : '#FFFFFF'} 
+              color={isFavorite ? theme.colors.accent : '#FFFFFF'}
             />
           </TouchableOpacity>
         </View>
@@ -119,102 +150,103 @@ const MatchCard: React.FC<MatchCardProps> = ({
           </View>
         </View>
       </ImageBackground>
-    </TouchableOpacity>
+    </ScalePressable>
   );
 };
 
 // DIUBAH: Style jadi fungsi
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   cardContainer: {
-    marginVertical: 8,
-    marginHorizontal: 12,
-    borderRadius: 16,
+    marginVertical: verticalScale(8),
+    marginHorizontal: scale(12),
+    borderRadius: scale(16),
     overflow: 'hidden',
     elevation: 5,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: { width: 0, height: verticalScale(2) },
     shadowOpacity: 0.3,
-    shadowRadius: 4,
+    shadowRadius: scale(4),
+    borderWidth: 1,
+    borderColor: colors.border, // Glass border
   },
-  card: { padding: 16 },
-  cardImage: { borderRadius: 16, resizeMode: 'cover' },
+  card: { padding: scale(16) },
+  cardImage: { borderRadius: scale(16), resizeMode: 'cover', opacity: 0.5 }, // Reduce opacity for glass effect over image
   overlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.65)',
-    borderRadius: 16,
+    backgroundColor: colors.card, // Use semitransparent card color
+    borderRadius: scale(16),
   },
   cardHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: verticalScale(12),
   },
   badge: {
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-    borderRadius: 12,
+    paddingVertical: verticalScale(4),
+    paddingHorizontal: scale(8),
+    borderRadius: scale(12),
   },
   badgeLive: { backgroundColor: colors.danger },
   badgeUpcoming: { backgroundColor: colors.accent },
   badgeFinished: { backgroundColor: colors.border },
   badgeText: {
-    color: '#FFFFFF', // DIUBAH: Hardcode putih
+    color: '#FFFFFF',
     fontWeight: 'bold',
-    fontSize: 10,
+    fontSize: moderateScale(10),
   },
   heartIconCircle: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    width: scale(32),
+    height: scale(32),
+    borderRadius: scale(16),
+    backgroundColor: 'rgba(255, 255, 255, 0.1)', // Glass circular btn
     justifyContent: 'center',
     alignItems: 'center',
   },
   heartIconCircleActive: {
-    // backgroundColor: colors.accent, // Opsi 1: Ganti background
   },
   content: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 16,
+    marginBottom: verticalScale(16),
   },
   team: { flex: 3, alignItems: 'center' },
   teamAway: { alignItems: 'center' },
   logoContainer: {
-    width: 48,
-    height: 48,
+    width: scale(48),
+    height: scale(48),
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: verticalScale(8),
   },
-  logoImage: { width: 48, height: 48, resizeMode: 'contain' },
+  logoImage: { width: scale(48), height: scale(48), resizeMode: 'contain' },
   logoText: {
-    color: '#FFFFFF', // DIUBAH: Hardcode putih
+    color: colors.textPrimary,
     fontWeight: 'bold',
-    fontSize: 16,
+    fontSize: moderateScale(16),
   },
   teamName: {
-    color: '#FFFFFF', // DIUBAH: Hardcode putih
+    color: colors.textPrimary,
     fontWeight: '600',
-    fontSize: 14,
+    fontSize: moderateScale(14),
     textAlign: 'center',
   },
   scoreContainer: { flex: 2, alignItems: 'center' },
   scoreText: {
-    color: '#FFFFFF', // DIUBAH: Hardcode putih
-    fontSize: 24,
+    color: colors.textPrimary,
+    fontSize: moderateScale(24),
     fontWeight: 'bold',
   },
-  vsText: { 
-    color: '#A8A8A8', // DIUBAH: Hardcode abu-abu
-    fontSize: 14, 
-    fontWeight: '600' 
+  vsText: {
+    color: colors.textSecondary,
+    fontSize: moderateScale(14),
+    fontWeight: '600'
   },
   footerContainer: {
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    borderRadius: 12,
-    padding: 10,
+    backgroundColor: 'rgba(0, 0, 0, 0.2)', // Subtle inner container
+    borderRadius: scale(12),
+    padding: scale(10),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-around',
@@ -226,17 +258,17 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     backgroundColor: colors.border,
   },
   footerText: {
-    color: '#FFFFFF', // DIUBAH: Hardcode putih
-    marginLeft: 6,
-    fontSize: 12,
+    color: colors.textPrimary,
+    marginLeft: scale(6),
+    fontSize: moderateScale(12),
     fontWeight: '600',
   },
-  footerStackedText: { marginLeft: 6 },
+  footerStackedText: { marginLeft: scale(6) },
   footerTextLeague: {
-    color: '#A8A8A8', // DIUBAH: Hardcode abu-abu
-    fontSize: 10,
+    color: colors.textSecondary,
+    fontSize: moderateScale(10),
     fontWeight: '500',
   },
 });
 
-export default MatchCard;
+export default React.memo(MatchCard);

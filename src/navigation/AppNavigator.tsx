@@ -1,29 +1,34 @@
-import React from 'react';
-import { View, StyleSheet } from 'react-native'; 
+import React, { useRef, useEffect } from 'react';
+import { View, StyleSheet, Animated, Easing } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { useTheme } from '../context/ThemeContext';
 import { ThemeColors } from '../style/theme';
 
-// Import SEMUA layar
+// Import Screens
 import HomeScreen from '../screen/HomeScreen';
 import FavoritesScreen from '../screen/FavoritesScreen';
 import DetailScreen from '../screen/DetailScreen';
 import LoginScreen from '../screen/LoginScreen';
 import ProfileScreen from '../screen/ProfileScreen';
+import StandingsScreen from '../screen/StandingsScreen';
 
-// --- 1. DEKLARASI TIPE-TIPE ---
+import { NavigatorScreenParams } from '@react-navigation/native';
+import { scale, moderateScale, verticalScale } from '../style/responsive';
 
-export type HomeStackParamList = { 
-  Home: undefined; 
-  Detail: { matchId: number }; 
+// --- 1. TYPE DECLARATIONS ---
+
+export type HomeStackParamList = {
+  Home: undefined;
+  Detail: { matchId: number };
 };
 const HomeStackNav = createNativeStackNavigator<HomeStackParamList>();
 
-export type RootTabParamList = { 
-  Matches: undefined; 
-  Favorites: undefined; 
+export type RootTabParamList = {
+  Matches: NavigatorScreenParams<HomeStackParamList>;
+  Standings: undefined;
+  Favorites: undefined;
   Profile: undefined;
 };
 const Tab = createBottomTabNavigator<RootTabParamList>();
@@ -35,7 +40,64 @@ export type AuthStackParamList = {
 const AuthStack = createNativeStackNavigator<AuthStackParamList>();
 
 
-// --- 2. KOMPONEN NAVIGATOR ---
+// --- 2. ANIMATED COMPONENTS ---
+
+interface AnimatedTabIconProps {
+  focused: boolean;
+  name: string;
+  activeName: string;
+  color: string;
+  accentColor: string;
+}
+
+const AnimatedTabIcon: React.FC<AnimatedTabIconProps> = ({ focused, name, activeName, color, accentColor }) => {
+  const scaleAnim = useRef(new Animated.Value(1)).current;
+  const translateY = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (focused) {
+      Animated.parallel([
+        Animated.spring(scaleAnim, {
+          toValue: 1.1,
+          friction: 4,
+          useNativeDriver: true,
+        }),
+        Animated.timing(translateY, {
+          toValue: -2,
+          duration: 200,
+          useNativeDriver: true,
+        })
+      ]).start();
+    } else {
+      Animated.parallel([
+        Animated.spring(scaleAnim, {
+          toValue: 1,
+          friction: 4,
+          useNativeDriver: true,
+        }),
+        Animated.timing(translateY, {
+          toValue: 0,
+          duration: 200,
+          useNativeDriver: true,
+        })
+      ]).start();
+    }
+  }, [focused]);
+
+  return (
+    <Animated.View style={{ transform: [{ scale: scaleAnim }, { translateY }] }}>
+      <View style={[styles.iconContainer, focused && { backgroundColor: accentColor }]}>
+        <Icon
+          name={focused ? activeName : name}
+          size={scale(26)}
+          color={focused ? '#FFF' : color}
+        />
+      </View>
+    </Animated.View>
+  );
+};
+
+// --- 3. NAVIGATOR COMPONENTS ---
 
 function HomeStackNavigator() {
   return (
@@ -46,10 +108,9 @@ function HomeStackNavigator() {
   );
 }
 
-function MainAppNavigator() { 
+function MainAppNavigator() {
   const { theme } = useTheme();
   const colors = theme.colors;
-  const styles = createStyles(colors);
 
   return (
     <Tab.Navigator
@@ -58,21 +119,20 @@ function MainAppNavigator() {
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.textSecondary,
         tabBarShowLabel: true,
-        // -----------------------------------------------------------------
-        // DIUBAH DI SINI
-        // -----------------------------------------------------------------
-        tabBarLabelStyle: { 
-          fontSize: 12, 
+        tabBarLabelStyle: {
+          fontSize: moderateScale(11),
           fontWeight: '600',
-          marginTop: 4, // DIUBAH: dari -5 jadi 4 biar ada jarak ke bawah
+          marginTop: verticalScale(4),
         },
         tabBarStyle: {
-          backgroundColor: colors.card,
+          backgroundColor: '#0F172A', // Hardcoded Deep Navy for seamless look (not gray)
           borderTopWidth: 0,
-          paddingTop: 10,
-          height: 70, 
+          elevation: 0, // Android shadow remove
+          shadowOpacity: 0, // iOS shadow remove
+          paddingTop: verticalScale(12),
+          height: verticalScale(85),
+          paddingBottom: verticalScale(12),
         },
-        // -----------------------------------------------------------------
       }}
     >
       <Tab.Screen
@@ -80,21 +140,31 @@ function MainAppNavigator() {
         component={HomeStackNavigator}
         options={{
           tabBarLabel: "Matches",
-          tabBarIcon: ({ focused, color, size }) => {
-            const iconName = "compass-outline";
-            return (
-              <View style={[
-                  styles.iconContainer,
-                  focused && styles.iconActiveBG
-              ]}>
-                <Icon 
-                  name={iconName} 
-                  size={26}
-                  color={focused ? colors.textPrimary : color} 
-                />
-              </View>
-            );
-          },
+          tabBarIcon: ({ focused, color }) => (
+            <AnimatedTabIcon
+              focused={focused}
+              name="arrow-up-circle-outline"
+              activeName="arrow-up-circle"
+              color={color}
+              accentColor={colors.accent}
+            />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Standings"
+        component={StandingsScreen}
+        options={{
+          tabBarLabel: "Standings",
+          tabBarIcon: ({ focused, color }) => (
+            <AnimatedTabIcon
+              focused={focused}
+              name="trophy-outline"
+              activeName="trophy"
+              color={color}
+              accentColor={colors.accent}
+            />
+          ),
         }}
       />
       <Tab.Screen
@@ -102,21 +172,15 @@ function MainAppNavigator() {
         component={FavoritesScreen}
         options={{
           tabBarLabel: "Favorites",
-          tabBarIcon: ({ focused, color, size }) => {
-            const iconName = focused ? "heart" : "heart-outline";
-            return (
-              <View style={[
-                  styles.iconContainer,
-                  focused && styles.iconActiveBG
-              ]}>
-                <Icon 
-                  name={iconName} 
-                  size={26}
-                  color={focused ? colors.textPrimary : color} 
-                />
-              </View>
-            );
-          },
+          tabBarIcon: ({ focused, color }) => (
+            <AnimatedTabIcon
+              focused={focused}
+              name="heart-outline"
+              activeName="heart"
+              color={color}
+              accentColor={colors.accent}
+            />
+          ),
         }}
       />
       <Tab.Screen
@@ -124,21 +188,15 @@ function MainAppNavigator() {
         component={ProfileScreen}
         options={{
           tabBarLabel: "Profile",
-          tabBarIcon: ({ focused, color, size }) => {
-            const iconName = focused ? "person" : "person-outline";
-            return (
-              <View style={[
-                  styles.iconContainer,
-                  focused && styles.iconActiveBG
-              ]}>
-                <Icon 
-                  name={iconName} 
-                  size={26}
-                  color={focused ? colors.textPrimary : color} 
-                />
-              </View>
-            );
-          },
+          tabBarIcon: ({ focused, color }) => (
+            <AnimatedTabIcon
+              focused={focused}
+              name="person-outline"
+              activeName="person"
+              color={color}
+              accentColor={colors.accent}
+            />
+          ),
         }}
       />
     </Tab.Navigator>
@@ -146,7 +204,7 @@ function MainAppNavigator() {
 }
 
 
-// --- 3. EXPORT UTAMA ---
+// --- 4. MAIN EXPORT ---
 
 const AppNavigator: React.FC = () => {
   return (
@@ -155,22 +213,18 @@ const AppNavigator: React.FC = () => {
       screenOptions={{ headerShown: false }}
     >
       <AuthStack.Screen name="Login" component={LoginScreen} />
-      <AuthStack.Screen name="MainApp" component={MainAppNavigator} /> 
+      <AuthStack.Screen name="MainApp" component={MainAppNavigator} />
     </AuthStack.Navigator>
   );
 };
 
-// Style (Tetap Sama)
-const createStyles = (colors: ThemeColors) => StyleSheet.create({
+const styles = StyleSheet.create({
   iconContainer: {
-    width: 48,
-    height: 40,
+    width: scale(48),
+    height: scale(48),
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 12,
-  },
-  iconActiveBG: {
-    backgroundColor: colors.accent,
+    borderRadius: scale(16),
   },
 });
 

@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { ThemeColors } from './theme'; // Import tipe
+import { ThemeColors } from './theme';
+import { scale, moderateScale } from './responsive';
 
-// DIUBAH: Jadi fungsi yang menerima 'colors'
 export const getGlobalStyles = (colors: ThemeColors) => {
   return StyleSheet.create({
     // STYLES KONTAINER UTAMA
@@ -11,33 +11,35 @@ export const getGlobalStyles = (colors: ThemeColors) => {
     },
 
     // STYLES TEKS
-    textPrimary: { // Ganti nama dari 'textWhite'
+    textPrimary: {
       color: colors.textPrimary,
+      fontSize: moderateScale(14),
     },
     textSecondary: {
       color: colors.textSecondary,
+      fontSize: moderateScale(12),
     },
     title: {
-      fontSize: 22,
+      fontSize: moderateScale(22),
       fontWeight: '700',
       color: colors.textPrimary,
     },
     subtitle: {
-      fontSize: 14,
+      fontSize: moderateScale(14),
       color: colors.textSecondary,
     },
 
     // STYLES KOMPONEN
     card: {
       backgroundColor: colors.card,
-      borderRadius: 16,
-      padding: 14,
-      marginVertical: 6,
+      borderRadius: scale(16),
+      padding: scale(14),
+      marginVertical: scale(6),
+      borderWidth: 1,
+      borderColor: colors.border,
     },
 
-    // Objek warna (biar gampang dipanggil)
-    colors: {
-      ...colors,
-    },
+    // Objek warna (biar gampang dipanggil) - REMOVED to fix type error
+    // colors: { ...colors },
   });
 };

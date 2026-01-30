@@ -12,25 +12,25 @@ export interface ThemeColors {
 
 // Warna-warna ini bisa lo ganti sesuai selera
 export const lightColors: ThemeColors = {
-  background: '#F0F2F5', // Putih keabuan
-  card: '#FFFFFF', // Putih
-  textPrimary: '#0B132B', // Teks Hitam
-  textSecondary: '#555555', // Teks Abu-abu
-  border: '#E0E0E0',
-  accent: '#00A896', // Tetap Teal
-  danger: '#D90429', // Tetap Merah
-  primary: '#3A86FF', // Tetap Biru
+  background: '#F0F2F5',
+  card: '#FFFFFF',
+  textPrimary: '#1A2332', // Dark Navy Text
+  textSecondary: '#64748B', // Blue-ish Gray
+  border: '#E2E8F0',
+  accent: '#00B894', // Figma Teal
+  danger: '#EF4444',
+  primary: '#3B82F6',
 };
 
 export const darkColors: ThemeColors = {
-  background: '#0B132B', // Biru Tua
-  card: '#1C2541', // Biru Gelap
-  textPrimary: '#FFFFFF', // Teks Putih
-  textSecondary: '#A8A8A8', // Teks Abu-abu
-  border: '#3A405A',
-  accent: '#00A896',
-  danger: '#D90429',
-  primary: '#3A86FF',
+  background: '#0F172A', // Deep Dark Navy (Main BG)
+  card: 'rgba(30, 41, 59, 0.7)', // Glassmorphism Dark Navy (Card BG)
+  textPrimary: '#FFFFFF',
+  textSecondary: '#94A3B8', // Muted Blue-Gray
+  border: 'rgba(148, 163, 184, 0.1)', // Subtle border
+  accent: '#00B894', // Figma Teal
+  danger: '#EF4444',
+  primary: '#3B82F6',
 };
 
 // Objek helper untuk di-pass ke Context
